@@ -37,6 +37,21 @@ Read more about the [routerLink directive](https://angular.io/docs/ts/latest/api
 Detecting the current scroll section is not possible with ng2-page-scroll. This library only manipulates the scroll position but does not perform any "read" actions of the current scroll position.
 Look for something like "scrollspy" or "bootstrap affix". There's a [PR waiting for ng2-bootstrap](https://github.com/valor-software/ng2-bootstrap/pull/339) or check out the [ng2-scrollspy](https://github.com/jonnybgod/ng2-scrollspy) project.
 
+## How to get scrolling work when using MdSidenav from @angular/material library?
+
+The `md-sidenav` introduces some new elements in the DOM hierarchy which are not present while editing your applications html. This prevents it from adding an `id` attribute to them to refer to them when creating a new `PageScrollInstance`.
+Refer to this example plunkr for a working example: https://plnkr.co/edit/mmBS1AZv7Jd7eCTrFCOZ?p=preview
+
+Original github issue: https://github.com/Nolanus/ng2-page-scroll/issues/104#issuecomment-291068292
+
+## How does this speed option work?
+
+The `pageScrollSpeed` option can be used to produce scroll animations that scroll with a given speed (distance per time interval) no matter how far away the scroll target is. When only using the `pageScrollDuration` option small distance scroll animations where unreasonable slow while long distance animations where extremely fast.
+
+The `pageScrollSpeed` option uses the calculated scroll distance to determine the perfect scroll duration that would result in the specified speed for a linear scroll animation. This means: when performing a scroll animation with a speed of 500 and a linear easing function, every second 500 pixel will be scrolled.
+
+As the calculated duration is used to perform the actual scroll animation it is possible to use custom easing functions together with the `pageScrollSpeed` option. However, the easing function of course manipulates the scroll position, resulting in only the average speed matching the specified speed. Example: Take a scroll animation with speed of 500px/s and an [easeOutQuint](http://easings.net/#easeOutQuint) easing function. In the first half of the scroll animation the number of pixels scrolled will be greater than the specified 500px/s, in the second half it will be less. On average it will be 500px/s.
+
 ## Incorrect scroll position with nested scrolling
 
 For nested scrolling (inline scrolling) the scrollTarget elements `offsetTop` is used to determine the necessary scroll distance (`offsetLeft` respectively for horizontal scrolling). This property returns the position of the scrollTarget relative to the next parent element in the DOM view hierarchy with `position: relative`. Based on your page structure and CSS there might be relatively positioned elements inside the scrollView. The following example showcases this:
