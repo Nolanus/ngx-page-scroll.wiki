@@ -1,7 +1,7 @@
 ## No animation is started
 
 - Make sure that there's no javascript error on the developer console (Press `F12` key to open it) which might help tracing down an error in the application or library. Reload your application with the developer tools open to catch all logs.
-- Check the console for debug messages by ng2-page-scroll like "Scrolling not possible, as we can't get any closer to the destination" or "Scrolling not possible, as we can't find the specified target".
+- Check the console for debug messages by ngx-page-scroll like "Scrolling not possible, as we can't get any closer to the destination" or "Scrolling not possible, as we can't find the specified target".
 - Investigate whether the [[correct scrollview is used|Using-the-right-scrolling-view]]. Based on the HTML and CSS setup the body might not be the correct one.
 
 ## Is it possible to use route feature for scrolling with the PageScrollService?
@@ -34,15 +34,15 @@ Read more about the [routerLink directive](https://angular.io/docs/ts/latest/api
 
 ## Is it possible to detect the current scroll section?
 
-Detecting the current scroll section is not possible with ng2-page-scroll. This library only manipulates the scroll position but does not perform any "read" actions of the current scroll position.
-Look for something like "scrollspy" or "bootstrap affix". There's a [PR waiting for ng2-bootstrap](https://github.com/valor-software/ng2-bootstrap/pull/339) or check out the [ng2-scrollspy](https://github.com/jonnybgod/ng2-scrollspy) project.
+Detecting the current scroll section is not possible with ngx-page-scroll. This library only manipulates the scroll position but does not perform any "read" actions of the current scroll position.
+Look for something like "scrollspy" or "bootstrap affix". There's a [PR waiting for ngx-bootstrap](https://github.com/valor-software/ngx-bootstrap/pull/339) or check out the [ng2-scrollspy](https://github.com/jonnybgod/ng2-scrollspy) project.
 
 ## How to get scrolling work when using MdSidenav from @angular/material library?
 
 The `md-sidenav` introduces some new elements in the DOM hierarchy which are not present while editing your applications html. This prevents it from adding an `id` attribute to them to refer to them when creating a new `PageScrollInstance`.
 Refer to this example plunkr for a working example: https://plnkr.co/edit/mmBS1AZv7Jd7eCTrFCOZ?p=preview
 
-Original github issue: https://github.com/Nolanus/ng2-page-scroll/issues/104#issuecomment-291068292
+Original github issue: https://github.com/Nolanus/ngx-page-scroll/issues/104#issuecomment-291068292
 
 ## How does this speed option work?
 
@@ -67,7 +67,7 @@ For nested scrolling (inline scrolling) the scrollTarget elements `offsetTop` is
 </div>
 ```
 
-To properly get the correct scroll distance in these situations, ng2-page-scroll library offers an optional advanced offset calculation setting `advancedInlineOffsetCalculation`. When enabled (`true`) it traverses the DOM hierarchy to detect the relatively positioned parents and consider them for the offset calculation. 
+To properly get the correct scroll distance in these situations, ngx-page-scroll library offers an optional advanced offset calculation setting `advancedInlineOffsetCalculation`. When enabled (`true`) it traverses the DOM hierarchy to detect the relatively positioned parents and consider them for the offset calculation. 
 
 ```typescript
 PageScrollInstance.newInstance({
