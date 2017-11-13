@@ -35,7 +35,7 @@ Read more about the [routerLink directive](https://angular.io/docs/ts/latest/api
 ## Is it possible to detect the current scroll section?
 
 Detecting the current scroll section is not possible with ngx-page-scroll. This library only manipulates the scroll position but does not perform any "read" actions of the current scroll position.
-Look for something like "scrollspy" or "bootstrap affix". There's a [PR waiting for ngx-bootstrap](https://github.com/valor-software/ngx-bootstrap/pull/339) or check out the [ng2-scrollspy](https://github.com/jonnybgod/ng2-scrollspy) project.
+Look for something like "scrollspy" or "bootstrap affix". There's a [PR waiting for ngx-bootstrap](https://github.com/valor-software/ngx-bootstrap/pull/339) or check out the [ngx-scrollspy](https://github.com/jonnybgod/ngx-scrollspy) project.
 
 ## How to get scrolling work when using MdSidenav from @angular/material library?
 
