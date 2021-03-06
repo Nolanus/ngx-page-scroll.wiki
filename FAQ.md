@@ -30,12 +30,12 @@ class MyComponent implements OnInit {
 }
 ```
 
-Read more about the [routerLink directive](https://angular.io/docs/ts/latest/api/router/index/RouterLink-directive.html) and the [activatedRoute](https://angular.io/docs/ts/latest/api/router/index/ActivatedRoute-interface.html) at the official angular documentation.
+Read more about the [routerLink directive](https://angular.io/api/router/RouterLink) and the [activatedRoute](https://angular.io/api/router/ActivatedRoute) at the official angular documentation.
 
 ## Is it possible to detect the current scroll section?
 
 Detecting the current scroll section is not possible with ngx-page-scroll. This library only manipulates the scroll position but does not perform any "read" actions of the current scroll position.
-Look for something like "scrollspy" or "bootstrap affix". There's a [PR waiting for ngx-bootstrap](https://github.com/valor-software/ngx-bootstrap/pull/339) or check out the [ngx-scrollspy](https://github.com/jonnybgod/ngx-scrollspy) project.
+Look for something like "scrollspy", for example by using the [ngx-scrollspy](https://github.com/jonnybgod/ngx-scrollspy) project.
 
 ## How to get scrolling work when using MdSidenav from @angular/material library?
 
@@ -70,7 +70,7 @@ For nested scrolling (inline scrolling) the scrollTarget elements `offsetTop` is
 To properly get the correct scroll distance in these situations, ngx-page-scroll library offers an optional advanced offset calculation setting `advancedInlineOffsetCalculation`. When enabled (`true`) it traverses the DOM hierarchy to detect the relatively positioned parents and consider them for the offset calculation. 
 
 ```typescript
-PageScrollInstance.newInstance({
+this.pageScrollService.create({
   ...
   advancedInlineOffsetCalculation: true
 });
