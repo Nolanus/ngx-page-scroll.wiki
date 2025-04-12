@@ -9,7 +9,7 @@
 ## Scrolling stops after short distance
 
 - Please look at the browser's developer tool console for possible warnings or errors. NgxPageScroll by default prints warnings when the angular app is running developer mode.
-- Check whether you are using the css property [`scroll-behavior`](https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior) with a value of `smooth`. This is by default included in common CSS frameworks like Bootstrap. Override the value to the standard of `auto`. (refer issue [#434](https://github.com/Nolanus/ngx-page-scroll/issues/434#issuecomment-927112912))
+- Check whether you are using the css property [`scroll-behavior`](https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior) with a value of `smooth`. This is by default included in common CSS frameworks like Bootstrap. When smooth scrolling behavior is active it will result in a small scroll position change and then stop, not reaching the scroll target. Some frameworks apply this value only to small screen/mobile versions. Overriding the value to the standard of `auto` solves this problem. (refer issue [#434](https://github.com/Nolanus/ngx-page-scroll/issues/434#issuecomment-927112912))
 
 ## Is it possible to use the route feature for scrolling with the PageScrollService?
 
